@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Sparkles, ArrowRight, Mail } from 'lucide-react'
+import { Phone, ArrowRight, Calendar } from 'lucide-react'
 import { SplineScene } from '@/components/ui/spline-scene'
 import { Timeline } from '@/components/ui/modern-timeline'
 import { AudioGallery } from '@/components/ui/audio-gallery'
@@ -59,9 +59,11 @@ export default function Home() {
             transition={{ duration: 0.5 }}
             className="flex items-center gap-2"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="Propel AI Logo"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
             <span className="text-xl font-bold bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">
               Propel AI
             </span>
@@ -227,45 +229,36 @@ export default function Home() {
             className="space-y-8"
           >
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 border border-violet-500/20 mb-4">
-              <Mail className="w-7 h-7 text-violet-400" />
+              <Calendar className="w-7 h-7 text-violet-400" />
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold">
               <span className="bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
-                Join the Waitlist
+                Book a Demo
               </span>
             </h2>
 
             <p className="text-lg text-white/50 max-w-lg mx-auto">
-              Be among the first to experience the future of voice AI.
-              Get early access and exclusive updates.
+              Ready to stop losing leads? Schedule a quick implementation call
+              and see how Propel AI can transform your business.
             </p>
 
-            {/* Email Form */}
-            <motion.form
+            {/* Book Demo CTA */}
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
-              onSubmit={(e) => e.preventDefault()}
             >
-              <div className="relative flex-1">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20 transition-all duration-300"
-                  required
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-semibold transition-all duration-300 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:-translate-y-0.5"
+              <a
+                href="https://app.cal.eu/propel/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-semibold transition-all duration-300 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:-translate-y-0.5"
               >
-                Join Now
-              </button>
-            </motion.form>
+                Book Implementation Call
+              </a>
+            </motion.div>
 
             {/* Stats */}
             <motion.div
@@ -279,7 +272,7 @@ export default function Home() {
                 <p className="text-3xl font-bold bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
                   2,500+
                 </p>
-                <p className="text-sm text-white/40">Waitlist Members</p>
+                <p className="text-sm text-white/40">Happy Customers</p>
               </div>
               <div className="w-px h-12 bg-white/10" />
               <div className="text-center">
@@ -304,9 +297,11 @@ export default function Home() {
       <footer className="relative py-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-              <Sparkles className="w-3 h-3 text-white" />
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="Propel AI Logo"
+              className="w-6 h-6 rounded-lg object-cover"
+            />
             <span className="text-lg font-bold text-white/80">Propel AI</span>
           </div>
           <p className="text-sm text-white/40">

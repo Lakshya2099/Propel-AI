@@ -168,20 +168,33 @@ export function AudioGallery() {
         audioRef.current = audio;
 
         audio.addEventListener("ended", () => {
-            setCurrentlyPlaying(null);
+            // Only update state if this audio instance is still current
+            if (audioRef.current === audio) {
+                setCurrentlyPlaying(null);
+            }
         });
 
         audio.addEventListener("error", () => {
-            console.warn(`Failed to load audio: ${sample.audioUrl}`);
-            setCurrentlyPlaying(null);
-        });
-
-        audio.play().catch((err) => {
-            console.error("Audio playback failed:", err);
-            setCurrentlyPlaying(null);
+            // Only update state if this audio instance is still current
+            if (audioRef.current === audio) {
+                console.warn(`Failed to load audio: ${sample.audioUrl}`);
+                setCurrentlyPlaying(null);
+            }
         });
 
         setCurrentlyPlaying(sample.id);
+
+        audio.play().catch((err) => {
+            // Ignore AbortError - happens when audio is interrupted (user clicks another sample)
+            if (err.name === "AbortError") {
+                return;
+            }
+            // Only log real errors if this audio instance is still current
+            if (audioRef.current === audio) {
+                console.error("Audio playback failed:", err);
+                setCurrentlyPlaying(null);
+            }
+        });
     };
 
     const handlePause = () => {

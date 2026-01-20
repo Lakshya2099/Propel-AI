@@ -15,6 +15,22 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Propel AI",
   description: "I fired my voicemail. And hired an AI.",
+  icons: {
+    icon: "/logo.jpg",
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
+  openGraph: {
+    title: "Propel AI",
+    description: "I fired my voicemail. And hired an AI.",
+    images: ["/logo.jpg"],
+  },
+  twitter: {
+    card: "summary",
+    title: "Propel AI",
+    description: "I fired my voicemail. And hired an AI.",
+    images: ["/logo.jpg"],
+  },
 };
 
 export default function RootLayout({
