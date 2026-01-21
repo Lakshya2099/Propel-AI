@@ -23,8 +23,22 @@ interface RadialOrbitalTimelineProps {
 export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTimelineProps) {
     const [expandedItem, setExpandedItem] = useState<number | null>(null);
     const [rotationAngle, setRotationAngle] = useState(0);
+    const [radius, setRadius] = useState(140); // Default to smaller radius for mobile
     const [autoRotate, setAutoRotate] = useState(true);
     const containerRef = useRef<HTMLDivElement>(null);
+
+    // Update radius based on screen size
+    useEffect(() => {
+        const handleResize = () => {
+            setRadius(window.innerWidth < 768 ? 140 : 180);
+        };
+
+        // Initial check
+        handleResize();
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Auto-rotation effect
     useEffect(() => {
@@ -52,7 +66,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
         }
     };
 
-    const calculateNodePosition = (index: number, total: number, radius: number = 180) => {
+    const calculateNodePosition = (index: number, total: number) => {
         const angle = ((index / total) * 360 + rotationAngle) % 360;
         const radian = (angle * Math.PI) / 180;
         const x = radius * Math.cos(radian);
@@ -117,8 +131,14 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
             </motion.div>
 
             {/* Orbital Ring */}
-            <div className="absolute w-[360px] h-[360px] md:w-[400px] md:h-[400px] rounded-full border border-white/10" />
-            <div className="absolute w-[380px] h-[380px] md:w-[420px] md:h-[420px] rounded-full border border-white/5" />
+            <motion.div
+                className="absolute rounded-full border border-white/10"
+                animate={{ width: radius * 2, height: radius * 2 }}
+            />
+            <motion.div
+                className="absolute rounded-full border border-white/5"
+                animate={{ width: radius * 2 + 40, height: radius * 2 + 40 }}
+            />
 
             {/* Orbital Nodes */}
             {timelineData.map((item, index) => {

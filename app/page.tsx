@@ -109,8 +109,8 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-12 w-full">
+          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-0 lg:min-h-[80vh]">
             {/* Left Column - Text Content */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -135,7 +135,7 @@ export default function Home() {
 
               {/* Headline */}
               <div className="space-y-4">
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
                   <span className="bg-gradient-to-r from-white via-white to-white/70 bg-clip-text text-transparent">
                     Stop Donating Revenue To
                   </span>
@@ -192,7 +192,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="relative h-[500px] lg:h-[700px] w-full"
+              className="relative h-[400px] lg:h-[700px] w-full"
             >
               {/* Glow Effect Behind Robot */}
               <div className="absolute inset-0 bg-gradient-to-t from-violet-500/10 via-transparent to-transparent rounded-3xl pointer-events-none" />
@@ -290,7 +290,7 @@ export default function Home() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex items-center justify-center gap-8 pt-8"
+              className="flex flex-wrap items-center justify-center gap-8 md:gap-12 pt-8"
             >
               <div className="text-center">
                 <p className="text-3xl font-bold bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
