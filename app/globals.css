@@ -24,6 +24,7 @@ body {
     opacity: 0;
     transform: translate(-72%, -62%) scale(0.5);
   }
+
   100% {
     opacity: 1;
     transform: translate(-50%, -40%) scale(1);
@@ -63,4 +64,47 @@ body {
 /* Smooth Scroll */
 html {
   scroll-behavior: smooth;
+}
+
+/* Wiggle attention animation for CTA buttons */
+@keyframes wiggle-shimmer {
+
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(2deg) scale(1.02);
+  }
+
+  50% {
+    transform: rotate(-2deg) scale(1);
+  }
+
+  75% {
+    transform: rotate(2deg) scale(1.02);
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle-shimmer 0.6s ease-in-out;
+  animation-iteration-count: 5;
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 1.5s ease-out;
+  animation-iteration-count: 3;
 }

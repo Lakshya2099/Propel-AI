@@ -1,13 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, ArrowRight, Calendar } from 'lucide-react'
 import { SplineScene } from '@/components/ui/spline-scene'
 import { Timeline } from '@/components/ui/modern-timeline'
 import { AudioGallery } from '@/components/ui/audio-gallery'
 import { Card } from '@/components/ui/card'
-import { DemoModal } from '@/components/demo-modal'
+import { FullPageDemo } from '@/components/full-page-demo'
+import { ParticleTextEffect } from '@/components/ui/particle-text-effect'
+import HowItWorks from '@/components/HowItWorks'
 
 const revenueJourney = [
   {
@@ -44,11 +46,28 @@ const revenueJourney = [
 
 export default function Home() {
   const [isDemoOpen, setIsDemoOpen] = useState(false)
+  const [showTransition, setShowTransition] = useState(false)
+
+  // Handle transition before opening demo
+  useEffect(() => {
+    if (showTransition) {
+      const timer = setTimeout(() => {
+        setShowTransition(false)
+        setIsDemoOpen(true)
+      }, 14000) // 14 seconds - first word 5s (2s form + 3s) + 3 words x 3s
+      return () => clearTimeout(timer)
+    }
+  }, [showTransition])
 
   return (
     <div className="min-h-screen bg-black text-white overflow-hidden">
-      {/* Demo Modal */}
-      <DemoModal open={isDemoOpen} onOpenChange={setIsDemoOpen} />
+      {/* Particle Transition */}
+      {showTransition && (
+        <ParticleTextEffect words={["Propel", "Presents", "Lana", "Talk Soon"]} />
+      )}
+
+      {/* Full Page Demo */}
+      <FullPageDemo open={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/50 border-b border-white/10">
@@ -73,11 +92,13 @@ export default function Home() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            onClick={() => setIsDemoOpen(true)}
-            className="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 transition-all duration-300 shadow-lg shadow-violet-500/25"
+            onClick={() => setShowTransition(true)}
+            className="group relative flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 transition-all duration-300 shadow-lg shadow-violet-500/25 animate-wiggle"
           >
-            <span className="font-medium">Live Demo</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            {/* Ring pulse effect */}
+            <span className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 animate-ring-pulse" />
+            <span className="relative font-medium">Live Demo</span>
+            <ArrowRight className="relative w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </motion.button>
         </div>
       </nav>
@@ -103,29 +124,29 @@ export default function Home() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 border border-violet-500/20 text-sm font-medium">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/10 to-red-500/10 border border-amber-500/30 text-sm font-medium">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
                   </span>
-                  Accepting Beta Users
+                  Don't Lose Another Lead
                 </span>
               </motion.div>
 
               {/* Headline */}
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-                  <span className="bg-gradient-to-r from-white via-white to-white/50 bg-clip-text text-transparent">
-                    I fired my voicemail.
+                  <span className="bg-gradient-to-r from-white via-white to-white/70 bg-clip-text text-transparent">
+                    Stop Donating Revenue To
                   </span>
                   <br />
                   <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-                    And hired an AI.
+                    Missed Calls.
                   </span>
                 </h1>
                 <p className="text-lg md:text-xl text-white/60 max-w-lg leading-relaxed">
-                  Experience the future of voice communication. Our AI assistant handles your calls
-                  with human-like conversation, 24/7 availability, and perfect recall.
+                  Your voicemail isn't closing deals. Our AI Receptionist answers 24/7,
+                  qualifies leads, and books appointments instantly.
                 </p>
               </div>
 
@@ -140,7 +161,7 @@ export default function Home() {
                     <Phone className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <p className="text-sm text-white/50 mb-1">Try it now — Call us</p>
+                    <p className="text-sm text-white/50 mb-1">Hear Lana Handle A Live Lead:</p>
                     <p className="text-2xl font-bold tracking-wide bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent group-hover:from-violet-400 group-hover:to-fuchsia-400 transition-all duration-300">
                       +1 (737) 237-2761
                     </p>
@@ -215,6 +236,9 @@ export default function Home() {
 
       {/* Voice Samples Section */}
       <AudioGallery />
+
+      {/* How It Works - Orbital Timeline */}
+      <HowItWorks />
 
       {/* Waitlist Section */}
       <section id="waitlist" className="relative py-24 bg-gradient-to-b from-black via-violet-950/20 to-black">
@@ -305,7 +329,7 @@ export default function Home() {
             <span className="text-lg font-bold text-white/80">Propel AI</span>
           </div>
           <p className="text-sm text-white/40">
-            © 2024 Propel AI. All rights reserved.
+            © 2026 Propel AI. All rights reserved.
           </p>
         </div>
       </footer>
